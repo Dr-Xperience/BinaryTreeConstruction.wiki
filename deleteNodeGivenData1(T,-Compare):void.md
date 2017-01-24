@@ -1,4 +1,4 @@
-# `deleteNodeGivenData1()` - Its function implementing my approach 1 for deleting a node in tree given a data stored in node
+# `deleteNodeGivenData1()` - It's a function implementing my first approach for deleting a node in tree given a data stored in node
 _(This approach will be pretty useful during node balancing)_
 
 What I am trying to do is, when a node is identified as the one to be deleted,
