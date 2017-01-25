@@ -40,7 +40,8 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     				   / \
     				  10 11
    
-    		b.> Assign the right subtree of the identified node to the right of the left node of the identified node.
+    		b.> Assign the right subtree of the identified node to the right of the left node
+                of the identified node.
    
     			(*parent)->left->right = (*parent)->right
    
@@ -68,7 +69,8 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     		d.> Now delete the identified node & update the pointer(*parent)
     			pointing to the current(identified) node with the replaced node
    
-    			node = (*parent)->left; //where node is the pointer pointing to identified node as well
+    			node = (*parent)->left; //where node is the pointer pointing to 
+                                         identified node as well
     			node->id = (*parent)->id;
     			delete *parent;
     			(*parent)=node;
