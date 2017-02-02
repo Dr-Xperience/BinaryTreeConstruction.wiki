@@ -1,6 +1,27 @@
 # `deleteNodeGivenData1()` - It's a function implementing my first approach for deleting a node in tree given a data stored in node
 _(This approach will be pretty useful during node balancing)_
 
+## Complexity
+
+**Worst Case** = O(N)
+
+ _Considering Complete Binary Tree_
+
+ **Average Case** = O(Max(N,M)) (More like O(Max(N-(N-x),M-y),
+ 						where x is the id of node's parent & y is the level of node.)
+  
+ **Note** if subtree is heavily deep and one sided then, the time complexity will be very lower than M
+ 
+
+ _Considering Complete Binary Tree_
+
+ **Best Case** = O(M)
+
+ where, **N**= Total Number of Nodes
+        **M**= Total Number of Levels
+
+***
+
 What I am trying to do is, whenever a node is identified as the one to be deleted. I save the address of the pointer pointing to the identified node(i.e. either `root` or `node->left` or `node->right` in `**parent` pointer.
 Then, I shift all the node on its left or right subtree (whichever available) up by one level
 
@@ -138,7 +159,7 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     			     /   \         /    \						      /   \         /    \
     			    4     5       6      7					         9     5       6      7
     			     \   / \    /  \   /  \					              / \    /  \   /  \
-    			     9 10 11  12  13 14  15					        	 10 11  12  13 14  15
+    			      9 10 11  12  13 14  15					         10 11  12  13 14  15
    
     			if(temp != nullptr && node->left == nullptr)
     			{
@@ -146,21 +167,3 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     				node->left->id = 2 * (node->id);
     			}
    
-## Complexity
-
-**Worst Case** = O(N)
-
- _Considering Complete Binary Tree_
-
- **Average Case** = O(Max(N,M)) (More like O(Max(N-(N-x),M-y),
- 						where x is the id of node's parent & y is the level of node.)
-  
- **Note** if subtree is heavily deep and one sided then, the time complexity will be very lower than M
- 
-
- _Considering Complete Binary Tree_
-
- **Best Case** = O(M)
-
- where, **N**= Total Number of Nodes
-        **M**= Total Number of Levels
