@@ -146,3 +146,21 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     				node->left->id = 2 * (node->id);
     			}
    
+## Complexity
+
+**Worst Case** = O(N)
+
+ _Considering Complete Binary Tree_
+
+ **Average Case** = O(Max(N,M)) (More like O(Max(N-(N-x),M-y),
+ 						where x is the id of node's parent & y is the level of node.)
+  
+ **Note** if subtree is heavily deep and one sided then, the time complexity will be very lower than M
+ 
+
+ _Considering Complete Binary Tree_
+
+ **Best Case** = O(M)
+
+ where, **N**= Total Number of Nodes
+        **M**= Total Number of Levels
