@@ -20,14 +20,14 @@ Then, I shift all the node on its left or right subtree (whichever available) up
     			  8   9 10 11  12  13 14  15				           9 10 11  12  13 14  15
   
 
-The desired result is achieved by carrying out following generic steps:
-
-    Assuming we have a left subtree available
-
-  		a.> We save the right node of the left node of the identified
+ The desired result is achieved by carrying out following generic steps
+   
+    		Assuming we have a left subtree available
+   
+    		a.> We save the right node of the left node of the identified
     			node in temp variable
    
-    			temp = (*parent)->left-right
+    			temp = (*parent)->left->right
    
     				*parent
     					|
@@ -39,8 +39,7 @@ The desired result is achieved by carrying out following generic steps:
     				   / \
     				  10 11
    
-    		b.> Assign the right subtree of the identified node to the right of the left node
-                of the identified node.
+    		b.> Assign the right subtree of the identified node to the right of the left node of the identified node.
    
     			(*parent)->left->right = (*parent)->right
    
@@ -55,7 +54,7 @@ The desired result is achieved by carrying out following generic steps:
     													  6   7
    
     		c.> Now both (*parent)->left->right and (*parent)->right are pointing to
-    			same subtree
+    			same subtree. While the old right subtree of node '2' i.e. (*parent)->left->right is saved in temp
    
     						  *parent
     							 |
@@ -66,25 +65,47 @@ The desired result is achieved by carrying out following generic steps:
     				   8  9 6   7
    
     		d.> Now delete the identified node & update the pointer(*parent)
-    			pointing to the current(identified) node with the replaced node
+    			pointing to identified node with the replaced node.
+    
+    			'node' pointer save the node decided to becaome new parent, in our case (*parent)->left i.e. node '2'.
+    			To preserve the structural id as much as possible, identified node id is passed to new parent
+    			i.e. node->id = (*parent)->id;
    
-    			node = (*parent)->left; //where node is the pointer pointing to 
-                                         identified node as well
+    			node = (*parent)->left; //where node is the pointer pointing to identified node as well
     			node->id = (*parent)->id;
     			delete *parent;
     			(*parent)=node;
    
     					*parent									temp
-    						|									  |    			
-                            2									  5
+    						|									  |
+    					    2									  5
     					  /  \  				&				 / \
     					 4    3									10 11
     					/ \  / \
     				   8  9 6   7
    
     		e.> We have a tree with identified node deleted. Now all we have to do is,
-    			iterate on the left path and adjust the right subtree
-   
+    			iterate on the left path and adjust the right subtree.
+    			('node' pointer will be used to hold current node while traversing the tree.)
+    
+    			We do so by saving current right subtree of node->left i.e. node '4' in a temporary variable.
+    			Since `temp` is already holding right subtree of node '2'. 
+    			Thus, we save right subtree of node->left i.e. node '4' in 'temp1' variable
+    			(temp1=node->left->right;)
+    
+    			Now replace the right subtree of node->left i.e node '4' with old right subtree of node '2'.
+    			Which is saved in 'temp' variable. (node->left->right = temp);
+    
+    			'temp' variable have served its purpose of holding old right subtree of node '2'.
+    			Now move the old right subtree of node '4' which is being hold by 'temp1` varible to 'temp' variable.
+    			(temp=temp1;)
+    
+    			Since, an ancestor was deleted in this tree. Update the 'id' of node->left i.e node '4'.
+    			(node->left->id = 2 *(node->id)
+    
+    			Now move down the left subtree (node = node->left) and repeate the above procedure
+    			until there is no more old right subtree i.e. temp!= nullptr.
+    			 			 			 			
     			while(temp != nullptr && node->left != nullptr)
     			{
     				temp1 = node->left->right;
@@ -101,8 +122,12 @@ The desired result is achieved by carrying out following generic steps:
    						4              3
    				      /   \         /    \
    			         8     5       6      7
- 			          \   / \    /  \   /  \
+    			      \   / \    /  \   /  \
    			           9 10 11  12  13 14  15
+    		
+    		Since, we are repeating until there no more old right subtree to adjust 
+    		that means, if there are nodes in left subtree with no right node
+    		then, we won't be able to update id of those nodes. 
    
     		f.> Covering a corner case when temp != nullptr but node->left == nullptr
     					    *parent											 *parent
@@ -120,3 +145,4 @@ The desired result is achieved by carrying out following generic steps:
     				node->left = temp;
     				node->left->id = 2 * (node->id);
     			}
+   
